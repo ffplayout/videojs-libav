@@ -1,6 +1,6 @@
 {
   "name": "videojs-libav",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "libav.js/WebCodecs media element for Video.js 10",
   "license": "MIT",
   "type": "module",
@@ -44,12 +44,12 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@videojs/html": "^10.0.0-beta.28",
-    "@videojs/media": "^10.0.0-beta.28"
+    "@videojs/html": "^10.0.0-rc.2",
+    "@videojs/media": "^10.0.0-rc.2"
   },
   "devDependencies": {
-    "tsdown": "^0.21.9",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.0"
+    "tsdown": "^0.23.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.0"
   }
 }

@@ -2,7 +2,7 @@
 
 This is the reproducible `libav.js` configuration for the optional software
 all-in-one player used by the demo. It contains only codecs selected for their
-patent-free status: VP9, AV1 (via libaom), FLAC, and PCM. The same runtime demuxes
+patent-free status: VP9, AV1 (via dav1d), FLAC, and PCM. The same runtime demuxes
 Matroska, MOV/MP4, Ogg, FLV, and AVI; WebCodecs remains preferred for streams
 the browser supports.
 
@@ -10,8 +10,9 @@ It intentionally excludes H.264/AVC, HEVC, AAC, MPEG audio, Theora, Vorbis,
 VP8, and Opus. The selected container demuxers are included because this
 variant replaces the regular demux runtime when configured.
 
-The current build input is libav.js commit
-`c80e885c3461f7bb7ea565c9631b34243ae0dbf1` (release 6.10.9, FFmpeg 9.0).
+The current build input is libav.js Git commit
+`c05a676d16c1068cce6115594858c50a7ecad4b8` (runtime version 6.10.9.0,
+FFmpeg 9.0) and dav1d 1.5.4.
 Use the reproducible build script:
 
 ```sh
@@ -27,7 +28,8 @@ Copy the generated `libav-*-patentfree-player.mjs` and
 code; distributing it requires preserving its license notices and making the
 corresponding source available. Do not rely on upstream URLs alone for a public
 release. The release workflow creates a versioned corresponding-source archive
-containing the exact libav.js, FFmpeg and libaom sources as well as this
+containing both exact libav.js revisions (the custom player and official
+WebCodecs variant), FFmpeg, dav1d, and libopus sources as well as this
 configuration, build script, notices and checksums. The TypeScript package
 itself remains MIT.
 

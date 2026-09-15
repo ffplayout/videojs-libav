@@ -73,7 +73,7 @@ export class LibavVideoElement extends MediaAttachMixin(HTMLElement) {
     super();
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML =
-      '<style>:host{display:block;background:#000}canvas{display:block;width:100%;height:100%;object-fit:contain}</style>';
+      '<style>:host{display:block;width:100%;max-width:100%;height:100%;margin:0;border-radius:inherit;overflow:hidden;background:#000}canvas{display:block;width:100%;height:100%;object-fit:contain}</style>';
     root.append(this.#canvas);
   }
   get src() {

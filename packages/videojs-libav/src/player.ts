@@ -54,7 +54,8 @@ export class LibavPlayer {
       (options.source.type && document.createElement('video').canPlayType(options.source.type) === ''),
     );
     const media = document.createElement(this.usesLibav ? 'libav-video' : 'video') as LibavPlayerMedia;
-    media.slot = 'media';
+    // Video.js 10 projects the media element through the skin's default slot.
+    // Assigning the former named `media` slot leaves the element unrendered.
     media.setAttribute('playsinline', '');
     media.setAttribute('preload', 'metadata');
     media.setAttribute('disableremoteplayback', '');
