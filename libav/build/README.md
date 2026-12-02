@@ -5,8 +5,8 @@ runtime used by this project. It checks out a pinned libav.js Git revision,
 generates the configuration from `../patentfree-player.config.json`, and builds
 only the selected non-threaded WASM target. It prefers a local Emscripten
 toolchain and retains Docker or Podman as an optional fallback. The Git
-revision is required because released libav.js 6.10.9 does not yet contain the
-dav1d integration used here.
+revision matches the installed WebCodecs variant. The build script sets the
+dav1d version independently.
 
 ## Requirements
 
@@ -53,5 +53,5 @@ FLAC, and PCM decoders. It deliberately omits software decoders for Theora,
 Vorbis, VP8, Opus, H.264, HEVC, AAC, and MPEG audio.
 
 The temporary source checkout is deleted after the build. The container image
-is retained as `videojs-libav-build:c05a676-dav1d`; remove it manually if no
+is retained as `videojs-libav-build:2baa971-dav1d`; remove it manually if no
 longer needed.

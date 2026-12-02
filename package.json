@@ -14,16 +14,16 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@libav.js/variant-webcodecs": "^6.10.9",
-    "@videojs/html": "^10.0.0-rc.2",
-    "@videojs/media": "^10.0.0-rc.2",
+    "@libav.js/variant-webcodecs": "^6.11.9",
+    "@videojs/html": "^10.7.1",
+    "@videojs/media": "^10.7.1",
     "libavjs-webcodecs-bridge": "^0.3.2",
     "videojs-libav": "file:./packages/videojs-libav"
   },
   "devDependencies": {
-    "@types/node": "^24.13.4",
-    "prettier": "3.9.6",
+    "@types/node": "^26.6.11",
+    "prettier": "3.10.1",
     "typescript": "^7.0.2",
-    "vite": "^8.3.0"
+    "vite": "^8.4.1"
   }
 }

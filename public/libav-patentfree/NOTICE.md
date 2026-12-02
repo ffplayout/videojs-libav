@@ -1,7 +1,7 @@
 # Third-Party Notices and Corresponding Source
 
 The patent-free libav.js runtime files in this directory include code from
-FFmpeg, libav.js, and dav1d. They are not covered by this repository's MIT
+FFmpeg, libav.js, dav1d, and emfiberthreads. They are not covered by this repository's MIT
 license.
 
 FFmpeg is licensed under the GNU Lesser General Public License, version 2.1 or
@@ -24,14 +24,14 @@ and its assets available for at least three years.
 
 The archive uses these pinned upstream inputs:
 
-- Patent-free player: <https://github.com/Yahweasel/libav.js/tree/c05a676d16c1068cce6115594858c50a7ecad4b8>
-- Official WebCodecs variant: <https://github.com/Yahweasel/libav.js/tree/c80e885c3461f7bb7ea565c9631b34243ae0dbf1>
-- <https://ffmpeg.org/releases/ffmpeg-9.0.tar.xz>
-- <https://code.videolan.org/videolan/dav1d/-/tree/1.5.4>
+- Both libav.js variants: <https://github.com/Yahweasel/libav.js/tree/2baa971a01bdea4545c1c7e4d42855a33d5b8cc2>
+- <https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz>
+- <https://code.videolan.org/videolan/dav1d/-/tree/1.5.5>
+- <https://github.com/Yahweasel/emfiberthreads/tree/v1.3>
 - [`sources/patentfree-player.config.json`](sources/patentfree-player.config.json)
 - [`BUILD-INFO.md`](BUILD-INFO.md)
 
-The libav.js source contains its build scripts and FFmpeg patch set. FFmpeg 9.0
+The libav.js source contains its build scripts and FFmpeg patch set. FFmpeg 9.0.2
 is the unmodified upstream release. dav1d is used for AV1 software decoding
 and is distributed under BSD-2-Clause. The build information records the pinned
 source revisions; verify published runtime artifacts with

@@ -2,7 +2,6 @@ import { AudioSink } from './audio-worklet.js';
 import { BoundedQueue } from './queue.js';
 import type { DemuxStream, WorkerResponse } from './protocol.js';
 import { MediaAttachMixin } from '@videojs/html';
-import { EMPTY_TEXT_TRACKS } from '@videojs/media';
 
 const event = (target: EventTarget, type: string) => target.dispatchEvent(new Event(type));
 const emptyRanges: TimeRanges = { length: 0, start: () => 0, end: () => 0 };
@@ -171,10 +170,6 @@ export class LibavVideoElement extends MediaAttachMixin(HTMLElement) {
   }
   get audioTracks() {
     return this.#audioTracks;
-  }
-  /** Subtitle support is not implemented yet, so keep the UI feature disabled. */
-  get textTracks() {
-    return EMPTY_TEXT_TRACKS;
   }
   #syncAudioTracks() {
     this.#audioTracks.replace(

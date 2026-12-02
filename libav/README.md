@@ -11,8 +11,8 @@ VP8, and Opus. The selected container demuxers are included because this
 variant replaces the regular demux runtime when configured.
 
 The current build input is libav.js Git commit
-`c05a676d16c1068cce6115594858c50a7ecad4b8` (runtime version 6.10.9.0,
-FFmpeg 9.0) and dav1d 1.5.4.
+`2baa971a01bdea4545c1c7e4d42855a33d5b8cc2` (runtime version 6.11.9.0.2,
+FFmpeg 9.0.2) and dav1d 1.5.5.
 Use the reproducible build script:
 
 ```sh
@@ -22,15 +22,15 @@ Use the reproducible build script:
 See [`build/README.md`](build/README.md) for prerequisites, the output
 directory, and the deliberate release-copy procedure.
 
-Copy the generated `libav-*-patentfree-player.mjs` and
-`libav-*-patentfree-player.wasm.wasm` assets into
-`public/libav-patentfree/`. The generated output includes LGPL-licensed FFmpeg
+Copy the generated `libav-patentfree-player.mjs` loader and its matching
+`libav-*-patentfree-player.wasm.mjs` and `libav-*-patentfree-player.wasm.wasm`
+assets into `public/libav-patentfree/`. The generated output includes LGPL-licensed FFmpeg
 code; distributing it requires preserving its license notices and making the
 corresponding source available. Do not rely on upstream URLs alone for a public
 release. The release workflow creates a versioned corresponding-source archive
-containing both exact libav.js revisions (the custom player and official
-WebCodecs variant), FFmpeg, dav1d, and libopus sources as well as this
-configuration, build script, notices and checksums. The TypeScript package
+containing the libav.js revision used by both variants, along with FFmpeg,
+dav1d, emfiberthreads, and libopus sources, this configuration, the build
+script, notices, and checksums. The TypeScript package
 itself remains MIT.
 
 For public distribution, push a version tag matching the npm package version,

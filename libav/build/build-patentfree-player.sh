@@ -9,8 +9,9 @@ output_dir=${OUTPUT_DIR:-"$script_dir/output"}
 work_dir=$(mktemp -d "${TMPDIR:-/tmp}/videojs-libav-build.XXXXXX")
 build_mode=${BUILD_MODE:-auto}
 container_runtime=${CONTAINER_RUNTIME:-docker}
-revision=c05a676d16c1068cce6115594858c50a7ecad4b8
-image=videojs-libav-build:c05a676-dav1d
+revision=2baa971a01bdea4545c1c7e4d42855a33d5b8cc2
+dav1d_version=1.5.5
+image=videojs-libav-build:2baa971-dav1d
 
 cleanup() {
   rm -rf "$work_dir"
@@ -34,7 +35,7 @@ if [ "$build_mode" != local ] && [ "$build_mode" != container ]; then
 fi
 
 if [ "$build_mode" = local ]; then
-  for command in emcc emconfigure emmake emnm emranlib meson ninja pkg-config make; do
+  for command in emcc emar emconfigure emmake emnm emranlib meson ninja pkg-config make; do
     command -v "$command" >/dev/null || { echo "$command is required for a local build" >&2; exit 1; }
   done
 else
@@ -50,43 +51,40 @@ cp "$repo_dir/libav/patentfree-player.config.json" "$work_dir/libav.js/patentfre
   node mkconfig.js patentfree-player "$(tr -d '\n ' < ../patentfree-player.config.json)"
 )
 
-# FFmpeg's configure defaults to host `nm`; the current Emscripten image needs
-# its WebAssembly-aware equivalent. This change exists only in the temporary
-# checkout and is not a patch to libav.js.
-sed -i 's/--ranlib=emranlib/--ranlib=emranlib --nm=emnm/g' "$work_dir/libav.js/mk/ffmpeg.mk"
+# Use Emscripten's archive and symbol tools for the WebAssembly object files.
+sed 's/--ranlib=emranlib/--ar=emar --ranlib=emranlib --nm=emnm/g' \
+  "$work_dir/libav.js/mk/ffmpeg.mk" > "$work_dir/ffmpeg.mk"
+mv "$work_dir/ffmpeg.mk" "$work_dir/libav.js/mk/ffmpeg.mk"
 
 mkdir -p "$output_dir"
 if [ "$build_mode" = local ]; then
   (
     cd "$work_dir/libav.js"
-    make -j2 \
-      dist/libav-patentfree-player.mjs \
-      dist/libav-6.10.9.0-patentfree-player.wasm.mjs
-    cp dist/libav-patentfree-player.mjs "$output_dir/"
-    cp dist/libav-6.10.9.0-patentfree-player.wasm.mjs "$output_dir/"
-    cp dist/libav-6.10.9.0-patentfree-player.wasm.wasm "$output_dir/"
+    runtime_version=$(make -s print-version)
+    wasm_base="dist/libav-${runtime_version}-patentfree-player.wasm"
+    make -j2 DAV1D_VERSION="$dav1d_version" dist/libav-patentfree-player.mjs "$wasm_base.mjs"
+    cp dist/libav-patentfree-player.mjs "$wasm_base.mjs" "$wasm_base.wasm" "$output_dir/"
   )
 else
   # dav1d uses Meson and Ninja. Install both in the disposable build image
   # until upstream's development Dockerfile includes them itself.
-  sed -i 's|FROM emscripten/emsdk|FROM docker.io/emscripten/emsdk|' \
-    "$work_dir/libav.js/Dockerfile.development"
-  sed -i 's/apt-get install -y pkg-config/apt-get install -y pkg-config meson ninja-build/' \
-    "$work_dir/libav.js/Dockerfile.development"
+  sed -e 's|FROM emscripten/emsdk|FROM docker.io/emscripten/emsdk|' \
+    -e 's/apt-get install -y pkg-config/apt-get install -y pkg-config meson ninja-build/' \
+    "$work_dir/libav.js/Dockerfile.development" > "$work_dir/Dockerfile"
 
-  "$container_runtime" build --tag "$image" --file "$work_dir/libav.js/Dockerfile.development" "$work_dir/libav.js"
+  "$container_runtime" build --tag "$image" --file "$work_dir/Dockerfile" "$work_dir/libav.js"
   "$container_runtime" run --rm \
     -v "$work_dir/libav.js:/src:Z" \
     -v "$output_dir:/out:Z" \
+    -e DAV1D_VERSION="$dav1d_version" \
     -w /src "$image" sh -lc '
-      make -j2 \
-        dist/libav-patentfree-player.mjs \
-        dist/libav-6.10.9.0-patentfree-player.wasm.mjs
-      cp dist/libav-patentfree-player.mjs /out/
-      cp dist/libav-6.10.9.0-patentfree-player.wasm.mjs /out/
-      cp dist/libav-6.10.9.0-patentfree-player.wasm.wasm /out/
+      set -e
+      runtime_version=$(make -s print-version)
+      wasm_base="dist/libav-${runtime_version}-patentfree-player.wasm"
+      make -j2 DAV1D_VERSION="$DAV1D_VERSION" dist/libav-patentfree-player.mjs "$wasm_base.mjs"
+      cp dist/libav-patentfree-player.mjs "$wasm_base.mjs" "$wasm_base.wasm" /out/
     '
 fi
 
 sha256sum "$output_dir"/*patentfree-player*.mjs "$output_dir"/*.wasm
-echo "Built libav.js c05a676 (runtime version 6.10.9.0) with dav1d via $build_mode mode into $output_dir"
+echo "Built libav.js $revision with dav1d $dav1d_version via $build_mode mode into $output_dir"

@@ -2,7 +2,7 @@ import '@videojs/html/video/skin.css';
 import { createLibavPlayer } from 'videojs-libav';
 
 /** A track shape exposed by the libav custom media element. */
-type AudioTrack = { id: string; label: string; language: string; enabled: boolean };
+type AudioTrack = { id: string | undefined; label: string; language: string; enabled: boolean };
 type PlaybackElement = HTMLMediaElement & {
   audioTracks?: Iterable<AudioTrack>;
   selectAudioTrack?: (index: number) => void;
@@ -133,7 +133,7 @@ export class PlayerController {
   #updateAudioTracks(media: PlaybackElement) {
     const { audioTrackControl, audioTrack } = this.elements;
     if (!audioTrackControl || !audioTrack) return;
-    const tracks = Array.from(media.audioTracks || []);
+    const tracks = Array.from(media.audioTracks || []).filter((track) => track.id !== undefined);
     audioTrackControl.hidden = tracks.length < 2;
     audioTrack.innerHTML = tracks
       .map(
